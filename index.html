@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AptekaBridge — Novosibirsk Student Guide</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273548;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .disclaimer {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      color: #fde68a;
+      font-size: 0.8rem;
+    }
+
+    /* Sticky Tabs */
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface-hover); }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Tab Panels */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Search & Filter */
+    .search-box {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;gap: 10px;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-otc { background: var(--green-soft); color: var(--green); }
+    .badge-rx { background: var(--amber-soft); color: var(--amber); }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .ru-name {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* Phrase Cards */
+    .phrase-ru {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .phrase-en {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.22); }
+
+    /* Kit / Pricing */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .tier-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .tier-list {
+      list-style: none;
+      margin: 10px 0 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .tier-list li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    .tier-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .cta-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .cta-btn:hover { opacity: 0.9; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>AptekaBridge</h1>
+      </div>
+      <p class="subtitle">International-to-Russian pharmacy decoder &amp; Siberian winter survival guide for students in Novosibirsk.</p>
+      <div class="disclaimer">
+        ⚠️ <strong>Educational reference only:</strong> Not medical advice. Always check active ingredients, dosage, and contraindications with a licensed pharmacist or doctor.
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab-btn active" data-tab="meds">💊 Meds</button>
+      <button class="tab-btn" data-tab="winter">❄️ Winter</button>
+      <button class="tab-btn" data-tab="phrases">🗣️ Phrases</button>
+      <button class="tab-btn" data-tab="kit">📦 Full Kit</button>
+    </nav>
+
+    <!-- TAB 1: MEDS DECODER -->
+    <section id="meds" class="panel active">
+      <input
+        type="text"
+        id="medSearch"
+        class="search-box"
+        placeholder="Search ingredient, symptom, or Russian brand (e.g. headache, ibuprofen)..."
+      />
+      <div class="chips" id="categoryChips">
+        <button class="chip active" data-cat="All">All</button>
+        <button class="chip" data-cat="Pain & Fever">Pain &amp; Fever</button>
+        <button class="chip" data-cat="Cold & Allergy">Cold &amp; Allergy</button>
+        <button class="chip" data-cat="Stomach">Stomach</button>
+      </div>
+      <div id="medList"></div>
+    </section><!-- TAB 2: WINTER HEALTH -->
+    <section id="winter" class="panel">
+      <div class="card">
+        <div class="card-title">☀️ Vitamin D Units (МЕ vs IU)</div>
+        <p class="meta" style="margin-top:6px;">
+          In Russian pharmacies, Vitamin D is labeled in <strong>МЕ</strong> (<em>международные единицы</em>), which is the exact same as <strong>IU</strong> (International Units). Common adult drops/capsules are sold as <em>Аквадетрим</em>, <em>Вигантол</em>, or cholecalciferol.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">🧴 Extreme Cold &amp; Dry Skin Barrier</div>
+        <p class="meta" style="margin-top:6px;">
+          With indoor heating + sub-zero wind, skip water-based lotions right before going outside. Look for thick emollients labeled <strong>Декспантенол (Пантенол)</strong>, <strong>Вазелин</strong>, or cold-barrier creams (<em>крем для лица от мороза</em>) in Apteka or cosmetic aisles.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">💧 Dry Indoor Air &amp; Hydration</div>
+        <p class="meta" style="margin-top:6px;">
+          Siberian dorm radiators dry out nasal passages fast. Saline nasal sprays labeled <strong>Натрия хлорид / Аквалор / Аква Марис</strong> help prevent dry, irritated airways without causing dependency.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">🌙 4 PM Sunset &amp; Circadian Energy</div>
+        <p class="meta" style="margin-top:6px;">
+          Short winter daylight confuses your internal clock (SCN). Get bright light right after waking, keep your desk well-lit during study blocks, and dim screens 1 hour before sleep so melatonin onset stays on schedule.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHOW-THE-PHARMACIST PHRASES -->
+    <section id="phrases" class="panel">
+      <div id="phraseList"></div>
+    </section>
+
+    <!-- TAB 4: FULL KIT / TELEGRAM -->
+    <section id="kit" class="panel">
+      <div class="tier-grid">
+        <div class="card">
+          <div class="card-title">Free Guide (This Page)</div>
+          <p class="ru-name">0 ₽</p>
+          <ul class="tier-list">
+            <li>Core OTC ingredient-to-Russian lookup</li>
+            <li>Key Siberian winter health swaps</li>
+            <li>6 essential Show-the-Pharmacist cards</li>
+          </ul>
+        </div>
+        <div class="card" style="border-color: var(--accent);">
+          <div class="card-title">Full Student Survival Kit</div>
+          <p class="ru-name">From 299 ₽ Telegram</p>
+          <ul class="tier-list">
+            <li>Expanded 40+ meds &amp; label decoder PDF</li>
+            <li>Grocery &amp; supermarket equivalents list</li>
+            <li>Winter circadian study &amp; sleep routine</li>
+            <li>Direct Q&amp;A updates for Novosibirsk</li>
+          </ul>
+          <a class="cta-btn" href="https://t.me/aptekabridge" target="_blank" rel="noopener">
+            Open Telegram Channel →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      AptekaBridge • Built for international students in Novosibirsk
+    </footer>
+  </div>
+
+  <script>
+    // ---- DATA: MEDICATIONS ----
+    const medications = [
+      {
+        name: "Ibuprofen",
+        ru: "Ибупрофен • Нурофен (Nurofen), МИГ (MIG)",
+        cat: "Pain & Fever",
+        use: "Headache, fever, muscle pain, cramps",
+        status: "OTC",
+        note: "Take with food. Usually sold as 200 mg or 400 mg tablets."
+      },
+      {
+        name: "Paracetamol (Acetaminophen)",
+        ru: "Парацетамол • Панадол (Panadol), Эффералган",
+        cat: "Pain & Fever",
+        use: "Fever, mild to moderate pain, headache",
+        status: "OTC",
+        note: "Gentle on the stomach. Watch total daily dose across cold combos."},
+      {
+        name: "Xylometazoline (Nasal Spray)",
+        ru: "Ксилометазолин • Тизин, Отривин, Снуп",
+        cat: "Cold & Allergy",
+        use: "Blocked nose / nasal congestion",
+        status: "OTC",
+        note: "Use short-term only (max 5–7 days) to avoid rebound congestion."
+      },
+      {
+        name: "Cetirizine",
+        ru: "Цетиризин • Зиртек (Zyrtec), Зодак (Zodak)",
+        cat: "Cold & Allergy",
+        use: "Allergies, sneezing, itchy eyes, hives",
+        status: "OTC",
+        note: "Low-drowsiness antihistamine, usually once daily."
+      },
+      {
+        name: "Loratadine",
+        ru: "Лоратадин • Кларитин (Claritin)",
+        cat: "Cold & Allergy",
+        use: "Seasonal allergies, runny nose",
+        status: "OTC",
+        note: "Non-drowsy option for daytime use."
+      },
+      {
+        name: "Sea Water / Saline Spray",
+        ru: "Морская вода • Аквалор, Аква Марис",
+        cat: "Cold & Allergy",
+        use: "Dry nose from heating, mild congestion",
+        status: "OTC",
+        note: "Safe for daily winter moisturizing of nasal passages."
+      },
+      {
+        name: "Oral Rehydration Salts",
+        ru: "Регидрон (Regidron) / Гидровит",
+        cat: "Stomach",
+        use: "Dehydration, stomach flu, hangover recovery",
+        status: "OTC",
+        note: "Dissolve powder packet in clean drinking water as directed."
+      },
+      {
+        name: "Loperamide",
+        ru: "Лоперамид • Имодиум (Imodium)",
+        cat: "Stomach",
+        use: "Sudden acute diarrhea",
+        status: "OTC",
+        note: "Symptom relief only; hydrate well with electrolytes."
+      },
+      {
+        name: "Activated Charcoal / Sorbents",
+        ru: "Активированный уголь • Полисорб, Энтеросгель",
+        cat: "Stomach",
+        use: "Mild stomach upset, bloating, food discomfort",
+        status: "OTC",
+        note: "Space at least 1–2 hours apart from other medications."
+      },
+      {
+        name: "Drotaverine (Antispasmodic)",
+        ru: "Дротаверин • Но-шпа (No-Spa)",
+        cat: "Pain & Fever",
+        use: "Stomach cramps, menstrual cramps, smooth-muscle spasms",
+        status: "OTC",
+        note: "Very common in Russian pharmacies for cramping pain."
+      }
+    ];
+
+    // ---- DATA: PHARMACY PHRASES ----
+    const phrases = [
+      {
+        ru: "Здравствуйте! У вас есть это без рецепта?",
+        en: "Hello! Do you have this available without a prescription?"
+      },
+      {
+        ru: "Мне нужно что-нибудь от головной боли и температуры.",
+        en: "I need something for a headache and fever."
+      },
+      {
+        ru: "Дайте, пожалуйста, самый дешёвый аналог по действующему веществу.",
+        en: "Please give me the cheapest generic equivalent with the same active ingredient."
+      },
+      {
+        ru: "У меня заложен нос / болит горло.",
+        en: "I have a blocked nose / sore throat."
+      },
+      {
+        ru: "Как правильно принимать этот препарат? До или после еды?",
+        en: "How should I take this medicine? Before or after meals?"
+      },
+      {
+        ru: "Можно оплатить картой?",
+        en: "Can I pay by card?"
+      }
+    ];
+
+    // ---- TAB SWITCHING ----
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // ---- MEDS SEARCH & FILTER ----
+    let currentCat = "All";
+    const medSearch = document.getElementById("medSearch");
+    const medList = document.getElementById("medList");function renderMeds() {
+      const q = medSearch.value.trim().toLowerCase();
+      const filtered = medications.filter((m) => {
+        const matchCat = currentCat === "All" || m.cat === currentCat;
+        const matchQuery =
+          !q ||
+          m.name.toLowerCase().includes(q) ||
+          m.ru.toLowerCase().includes(q) ||
+          m.use.toLowerCase().includes(q) ||
+          m.cat.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        medList.innerHTML = `<div class="empty-state">No matches found. Try searching "fever", "allergy", or "ibuprofen".</div>`;
+        return;
+      }
+
+      medList.innerHTML = filtered
+        .map(
+          (m) => `
+        <div class="card">
+          <div class="card-top">
+            <div class="card-title">${m.name}</div>
+            <span class="badge ${m.status === "OTC" ? "badge-otc" : "badge-rx"}">
+              ${m.status === "OTC" ? "OTC / Без рецепта" : "Rx / По рецепту"}
+            </span>
+          </div>
+          <div class="ru-name">${m.ru}</div>
+          <div class="meta"><strong>Common use:</strong> ${m.use}</div>
+          <div class="meta">${m.note}</div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    medSearch.addEventListener("input", renderMeds);
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentCat = chip.dataset.cat;
+        renderMeds();
+      });
+    });
+
+    // ---- RENDER PHRASES ----
+    const phraseList = document.getElementById("phraseList");
+    phraseList.innerHTML = phrases
+      .map(
+        (p, i) =>` 
+      <div class="card">
+        <div class="phrase-ru">${p.ru}</div>
+        <div class="phrase-en">${p.en}</div>
+        <button class="copy-btn" data-index="${i}">Copy Russian</button>
+      </div>
+    `
+      )
+      .join("");
+
+    phraseList.addEventListener("click", (e) => {
+      if (e.target.classList.contains("copy-btn")) {
+        const text = phrases[e.target.dataset.index].ru;
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = e.target.textContent;
+          e.target.textContent = "Copied ✓";
+          setTimeout(() => (e.target.textContent = orig), 1500);
+        });
+      }
+    });
+
+    // Initial render
+    renderMeds();
+  </script>
+</body>
+</html>
